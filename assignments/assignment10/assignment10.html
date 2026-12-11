@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:linear-gradient(90deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h2{
+            font-size:23px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .container{
+            background-color: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        #output{
+            background: #f1f1f1;
+            border: 1px solid black;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 20px;
+            color: #4338ca;
+            font-weight: bold;
+            line-height: 2;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 id="heading" ></h2>
+        <div id="output"></div>
+    </div>
+    <script>
+        let str="DOG"
+        document.getElementById("heading").textContent = "String Combination of " + str;
+        function combination(s){
+            let a=[];
+            for(let i=0; i<s.length; i++){
+                let temp="";
+                for(let j=i;j<s.length; j++){
+                    temp+=s[j];
+                    a.push(temp);
+                }
+            }
+            return a.join(",");
+        }
+        document.getElementById("output").innerHTML = combination(str);
+    </script>
+</body>
+</html>
+
+
+
+

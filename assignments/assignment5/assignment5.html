@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Three Minimum & Maximum</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #89ea66, #46a29d);
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 15px;
+            box-sizing: border-box;
+        }
+        h2{
+            text-align: center;
+            color: white;
+            margin: 20px 0 10px;
+        }
+        h4{
+            text-align: center;
+            color: white;
+        }
+        .container{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+
+        }
+        .card{
+            width: 250px;
+            padding: 25px 15px;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5p 20px #0003;
+            transition: 0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+        }
+        .card h3{
+            color: #000000;
+            margin: 0 0 15px;
+        }
+
+        .result{
+            color: #000000 ;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>First Three Lowest & Highest Number </h2>
+    <H4>[33, 27, 7, 76, 65, 43, 67, 99, 34, 6, 33, 20]</H4>
+
+    <div class="container">
+        <div class="card">
+            <h3>Lowest Numbers</h3>
+            <div class="result" id="low"></div>
+        </div>
+        <div class="card">
+            <h3>Highest Number</h3>
+            <div class="result" id="high"></div>
+        </div>
+    </div>
+    <script>
+        let arr = [33, 27, 7, 76, 65, 43, 67, 99, 34, 6, 33, 20]
+
+        document.getElementById("low").innerHTML = min3(arr).join(", ")
+        document.getElementById("high").innerHTML = max3(arr).join(", ")
+
+        function min3(arr){
+            let min1 = Infinity
+            let min2 = Infinity
+            let min3 = Infinity
+
+            for(let i of arr){
+                if(i < min1){
+                    min3 = min2
+                    min2 = min1
+                    min1 = i
+                }
+                else if(i < min2){
+                    min3 = min2
+                    min2 = i
+                }
+                else if(i < min3){
+                    min3 = i
+                }
+            }
+            return [min1, min2, min3]
+        }
+
+        function max3(arr){
+            let max1 = -Infinity
+            let max2 = -Infinity
+            let max3 = -Infinity
+
+            for(let i of arr){
+                if(i > max1){
+                    max3 = max2
+                    max2 = max1
+                    max1 = i
+                }
+                else if(i > max2){
+                    max3 = max2
+                    max2 = i
+                }
+                else if(i > max3){
+                    max3 = i
+                }
+            }
+            return [max1, max2, max3]
+        }
+
+    </script>
+</body>
+</html>

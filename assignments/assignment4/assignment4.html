@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Table</title>
+    <style>
+        body {
+            font-family: arial,sans-serif;
+            padding: 30px;
+            background: #f0f4ff;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            text-decoration: underline;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+            background: white;
+            box-shadow: 0 4px 12px #0002;
+            overflow: hidden;
+        }
+
+        th {
+            background: #0088ab;
+            color: white;
+            padding: 14px;
+            font-size: 16px;
+        }
+        td {
+            text-align: center;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background: #e0e7ff;
+        }
+    </style>
+</head>
+<body>
+    <h2>BCA 2nd Student Details Table </h2>
+    <table id="tab"></table>
+
+    <script>
+        let students = [
+            [1, "Ansh","BCA", "Ajmer", 9876543876],
+            [2, "Mahesh","BCA","Ajmer", 9900503287],
+            [3, "Tarun","BCA","Ajmer", 9815676543],
+            [4, "Sneha","BCA","Ajmer", 8987432112],
+            [5, "Rahul","BCA","Ajmer", 9560768833],
+            [6, "Priyanshu","BCA","Ajmer", 90988011208],
+            [7, "Manisha","BCA","Ajmer", 9990417538],
+            [8, "Divay","BCA","Ajmer", 9637655239],
+            [9, "Shree","BCA","Ajmer", 9637655238],
+            [10, "Pradeep","BCA","Ajmer", 9272287661],
+            [11, "Karan","BCA","Ajmer", 9485504696],
+            [12, "Money","BCA","Ajmer", 9876843128],
+            [13, "Shyam","BCA","Ajmer", 9023453456],
+            [14, "Ram","BCA","Ajmer", 7890865643],
+            [15, "Vansh","BCA","Ajmer", 9976563217],
+        ];
+        let header = ["Student ID", "Student Name", "Student Class","Student City","Student Contact"];
+        
+        
+        let table = document.getElementById("tab")
+
+        let row = " "
+        for(let head of header ){
+            row +=`<th>${head}</th>`
+        }
+        table.innerHTML = row
+        for(let i = 0 ; i < students.length;i++){
+            let row = "<tr>"
+                for(let j = 0; j <students[i].length ; j++){
+                    row += `<td>${students[i][j]}</td>`
+                }
+                row +="<tr>"
+                table.innerHTML +=row
+        }
+
+    </script>
+</body>
+</html>

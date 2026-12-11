@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Lab — Coursework</title>
+    <style>
+        * {
+        box-sizing: border-box;
+        }
+
+        html, body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        }
+
+        body {
+        background-color: #f4f5f7;
+        color: #1f2329;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .layout {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        }
+
+        .side-panel {
+        min-height: 100vh;
+        padding: 26px 18px 20px;
+        background-color: #ffffff;
+        border-right: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        }
+
+        .course-header {
+        padding: 0 8px 22px;
+        border-bottom: 1px solid #e5e7eb;
+        }
+
+        .course-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: #1f2329;
+        }
+
+        .course-stack {
+        margin: 4px 0 0;
+        font-size: 11px;
+        color: #6b7280;
+        }
+
+        .menu-label {
+        margin: 22px 8px 10px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8c939e;
+        }
+
+        .task-menu {
+        display: grid;
+        gap: 4px;
+        }
+
+        .task-btn {
+        width: 100%;
+        min-height: 40px;
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: #4b5563;
+        font: inherit;
+        font-size: 12.5px;
+        text-align: left;
+        cursor: pointer;
+        }
+
+        .task-btn:hover {
+        background-color: #f6f7f9;
+        color: #111827;
+        }
+
+        .task-btn.selected {
+        background-color: #ebf1fc;
+        border-color: #dce6fa;
+        color: #2b54a3;
+        font-weight: 600;
+        }
+
+        .task-index {
+        width: 22px;
+        font-size: 11px;
+        color: #9ca3af;
+        }
+
+        .task-btn.selected .task-index {
+        color: #2b54a3;
+        }
+
+        .side-footer {
+        margin-top: auto;
+        padding: 16px 8px 0;
+        border-top: 1px solid #e5e7eb;
+        font-size: 11px;
+        line-height: 1.5;
+        color: #9ca3af;
+        }
+
+        .content-area {
+        min-width: 0;
+        min-height: 100vh;
+        padding: 28px 32px 24px;
+        display: flex;
+        flex-direction: column;
+        }
+
+        .top-bar {
+        width: 100%;
+        max-width: 1480px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        }
+
+        .section-tag {
+        margin: 0 0 6px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #6b7280;
+        }
+
+        h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        color: #1f2329;
+        }
+
+        .subtitle {
+        margin: 6px 0 0;
+        font-size: 12.5px;
+        color: #6b7280;
+        }
+
+        .bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+        }
+
+        .progress-text {
+        font-size: 11.5px;
+        color: #6b7280;
+        }
+
+        .external-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: #374151;
+        font-size: 11.5px;
+        font-weight: 600;
+        text-decoration: none;
+        }
+
+        .external-btn:hover {
+        background-color: #f9fafb;
+        border-color: #9ca3af;
+        }
+
+        .viewer-box {
+        flex: 1;
+        width: 100%;
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 10px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background-color: #ffffff;
+        }
+
+        iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 560px;
+        border: 0;
+        border-radius: 4px;
+        background-color: #ffffff;
+        }
+
+        @media (max-width: 800px) {
+        .layout {
+            grid-template-columns: 1fr;
+        }
+
+        .side-panel {
+            min-height: auto;
+            padding: 16px;
+            border-right: 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .course-header {
+            padding: 0 4px 14px;
+        }
+
+        .menu-label {
+            margin: 14px 4px 8px;
+        }
+
+        .task-menu {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .task-btn {
+            min-height: 36px;
+            padding: 0 8px;
+            gap: 6px;
+        }
+
+        .task-index {
+            width: auto;
+        }
+
+        .side-footer {
+            display: none;
+        }
+
+        .content-area {
+            min-height: 75vh;
+            padding: 20px 16px;
+        }
+
+        iframe {
+            min-height: 60vh;
+        }
+        }
+
+        @media (max-width: 480px) {
+        .task-menu {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .top-bar {
+            align-items: flex-start;
+        }
+
+        .bar-actions {
+            flex-direction: column-reverse;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        .viewer-box {
+            padding: 6px;
+        }
+        }
+    </style>
+    </head>
+    <body>
+    <div class="layout">
+        <aside class="side-panel">
+        <div class="course-header">
+            <p class="course-title">JavaScript Assignments</p>
+            <p class="course-stack">HTML / CSS / JavaScript</p>
+        </div>
+
+        <p class="menu-label">Assignments (13)</p>
+        <nav class="task-menu" id="taskMenu"></nav>
+
+        <div class="side-footer">
+            Web Development Lab<br>
+            Practical Submissions
+        </div>
+        </aside>
+
+        <main class="content-area">
+        <header class="top-bar">
+            <div>
+            <p class="section-tag">Workspace</p>
+            <h1 id="currentTitle">Assignment 01</h1>
+            <p class="subtitle">Pick an assignment on the left to load its preview.</p>
+            </div>
+            <div class="bar-actions">
+            <span class="progress-text" id="progressText">01 of 13</span>
+            <a class="external-btn" id="newTabLink" href="assignments/assignment1/assignment1.html" target="_blank" rel="noopener">
+                Open in new tab ↗
+            </a>
+            </div>
+        </header>
+
+        <section class="viewer-box">
+            <iframe id="previewFrame" src="assignments/assignment1/assignment1.html" title="Assignment 01"></iframe>
+        </section>
+        </main>
+    </div>
+
+    <script>
+        const totalTasks = 13;
+        const menu = document.getElementById("taskMenu");
+        const frame = document.getElementById("previewFrame");
+        const heading = document.getElementById("currentTitle");
+        const progress = document.getElementById("progressText");
+        const newTab = document.getElementById("newTabLink");
+
+        const tasks = [];
+        for (let i = 1; i <= totalTasks; i++) {
+        const numStr = i < 10 ? "0" + i : String(i);
+        tasks.push({
+            id: i,
+            label: "Assignment " + numStr,
+            num: numStr,
+            path: "assignments/assignment" + i + "/assignment" + i + ".html"
+        });
+        }
+
+        function loadTask(task) {
+        frame.src = task.path;
+        frame.title = task.label;
+        heading.textContent = task.label;
+        progress.textContent = task.num + " of " + totalTasks;
+        newTab.href = task.path;
+
+        const allButtons = document.querySelectorAll(".task-btn");
+        for (let i = 0; i < allButtons.length; i++) {
+            if (Number(allButtons[i].dataset.id) === task.id) {
+            allButtons[i].classList.add("selected");
+            } else {
+            allButtons[i].classList.remove("selected");
+            }
+        }
+        }
+
+        for (let i = 0; i < tasks.length; i++) {
+        const item = tasks[i];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "task-btn";
+        btn.dataset.id = item.id;
+
+        const indexSpan = document.createElement("span");
+        indexSpan.className = "task-index";
+        indexSpan.textContent = item.num;
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = item.label;
+
+        btn.appendChild(indexSpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", function () {
+            loadTask(item);
+        });
+
+        menu.appendChild(btn);
+        }
+
+        loadTask(tasks[0]);
+    </script>
+</body>
+</html>
